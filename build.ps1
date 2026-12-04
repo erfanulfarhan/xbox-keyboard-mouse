@@ -10,8 +10,12 @@ python -I tests\test_logic.py
 $dll = 'build\ViGEmClient.dll'
 New-Item -ItemType Directory -Force build | Out-Null
 if (-not (Test-Path $dll)) {
-  python -m pip download --quiet --no-deps --no-binary :all: vgamepad==0.2.0 -d build\src
-  tar -xzf (Get-ChildItem build\src\vgamepad-0.2.0.tar.gz).FullName -C build\src
+  # Plain download: "pip download" would run vgamepad's setup, which launches the ViGEmBus installer.
+  New-Item -ItemType Directory -Force build\src | Out-Null
+  $sdist = (Invoke-RestMethod https://pypi.org/pypi/vgamepad/0.2.0/json).urls |
+    Where-Object packagetype -eq 'sdist' | Select-Object -First 1
+  Invoke-WebRequest $sdist.url -OutFile build\src\vgamepad-0.2.0.tar.gz
+  tar -xzf build\src\vgamepad-0.2.0.tar.gz -C build\src
   Copy-Item build\src\vgamepad-0.2.0\vgamepad\win\vigem\client\x64\ViGEmClient.dll $dll
 }
 $want = '2bf0cb1d809039573c922737d298a1653d4dbc61408060ff45a9bcfde82e97d2'
