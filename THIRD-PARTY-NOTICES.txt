@@ -1,0 +1,16 @@
+KBM-Pad.exe includes ViGEmClient.dll
+
+ViGEmClient
+Copyright (c) Nefarius Software Solutions e.U. and Contributors
+https://github.com/nefarius/ViGEmClient
+MIT License (same terms as the LICENSE file in this folder).
+
+KBM-Pad needs the ViGEmBus driver, which is NOT included. Install it from
+its official release page: https://github.com/nefarius/ViGEmBus/releases
+
+KBM-Pad.exe is built with PyInstaller (GPL-2.0 with a bootloader exception that
+allows distributing built programs) and contains the Python runtime
+(Python Software Foundation License).
+
+Xbox is a trademark of Microsoft. This project is not affiliated with or
+endorsed by Microsoft.
